@@ -28,7 +28,7 @@ jobs:
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
         fi
         if [ ! -f google-services.json ] && [ ! -f app/google-services.json ]; then
-          echo '{"project_info": {"project_number": "123456789", "project_id": "teclado-inteligente"}, "client": [{"client_info": {"mobilesdk_app_id": "1:123456789:android:123456"}, "oauth_client": [], "api_key": [{"current_key": "AIzaSyDummyKeyForBuildOnly"}], "services": {"analytics_service": {"status": "1"}, "appinvite_service": {"status": "1", "other_platform_oauth_client": []}, "ads_service": {"status": "1"}}}]}' > google-services.json
+          echo '{"project_info": {"project_number": "123456789", "project_id": "teclado-inteligente"}, "client": [{"client_info": {"mobilesdk_app_id": "1:123456789:android:123456"}, "oauth_client": [], "api_key": [{"current_key": "AIzaSyDummyKeyForBuildOnly"}], "services": {"analytics_service": {"status": "1"}, "appinvite_service": {"status": "1", "other_platform_oauth_client": []}, "ads_service": {"status": "1"}}}]}' > app/google-services.json
         fi
 
     - name: Build Debug APK
@@ -38,4 +38,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: app-debug
-        path: build/outputs/apk/debug/app-debug.apk
+        path: app/build/outputs/apk/debug/app-debug.apk
